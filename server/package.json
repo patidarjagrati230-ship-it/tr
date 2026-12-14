@@ -17,7 +17,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "node --watch src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "race": "node src/scripts/race.js",
+    "reconcile": "node src/scripts/reconcile.js"
   },
   "keywords": [],
   "author": "",

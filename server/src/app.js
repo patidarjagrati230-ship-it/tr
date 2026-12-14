@@ -35,7 +35,7 @@ export function createApp() {
   app.use('/api/auth', authRoutes);
   app.use('/api/wallet', walletRoutes);
   app.use('/api/market', marketRoutes);
-  app.use("/api/trades", tradeRoutes)
+  app.use("/api/trades", tradeRoutes);
 
   // Error handlers (always at the end)
   app.use(notFoundHandler);

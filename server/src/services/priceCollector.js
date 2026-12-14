@@ -29,7 +29,7 @@ export function startPriceCollector() {
  if (reconnectTimer) return; // already scheduled
  const delay = Math.min(30_000, 1000 * 2 ** attempt) + Math.random() * 500;
  attempt += 1;
- connsole.warn(`[collector] disconnected, reconnecting in ${Math.round(delay)}ms`);
+ console.warn(`[collector] disconnected, reconnecting in ${Math.round(delay)}ms`);
  reconnectTimer = setTimeout(() => {
  reconnectTimer = null;
  connect();

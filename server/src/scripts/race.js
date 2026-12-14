@@ -31,14 +31,13 @@ await Promise.all([
  Order.deleteMany({ userId: user._id }), LedgerEntry.deleteMany({ userId: user._id }),
 ]);
 await disconnectDb();
-package.json mein: "race7": "node src/scripts/race7.js".
 // race7.js ke neeche (cleanup se pehle) jodo
 const user2 = await createUserWithWallet({ email: `partial-${Date.now()}@test.dev`, name: 'P',
-  passwordHash: 'x' });
+ passwordHash: 'x' });
 await deposit({ userId: user2._id, cents: 10_000_00 });
 const before = await Wallet.findOne({ userId: user2._id }).lean();
 await naiveTrade({ userId: user2._id, symbol: 'BTCUSDT', side: 'BUY', qtyUnits: 1_000_000, priceCents:
-  PRICE, idempotencyKey: 'p1', source: 'bogus' })
+ PRICE, idempotencyKey: 'p1', source: 'bogus' })
  .catch((e) => console.log('trade toota:', e.message.slice(0, 60)));
 const after = await Wallet.findOne({ userId: user2._id }).lean();
 console.log(`cash pehle $${before.cashCents / 100}, baad mein $${after.cashCents / 100}`);
