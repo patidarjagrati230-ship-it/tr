@@ -54,8 +54,7 @@ export async function executeTrade({
  if (!wallet) throw side === 'BUY' ? Errors.insufficientFunds() : Errors.insufficientHoldings();
  // (2) Order + two ledger rows, in the same transaction as the wallet change.
  [order] = await Order.create(
- [{ userId, symbol, side, qtyUnits, priceCents, totalCents: total, source, decisionId,
- ↪ idempotencyKey }],
+ [{ userId, symbol, side, qtyUnits, priceCents, totalCents: total, source, decisionId,idempotencyKey }],
  { session }
  );
  const sign = side === 'BUY' ? 1 : -1;

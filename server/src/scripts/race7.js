@@ -31,7 +31,7 @@ await Promise.all([
  Order.deleteMany({ userId: user._id }), LedgerEntry.deleteMany({ userId: user._id }),
 ]);
 await disconnectDb();
-// race7.js ke neeche (cleanup se pehle) jodo
+
 const user2 = await createUserWithWallet({ email: `partial-${Date.now()}@test.dev`, name: 'P',
  passwordHash: 'x' });
 await deposit({ userId: user2._id, cents: 10_000_00 });

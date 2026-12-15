@@ -12,16 +12,14 @@ router.use(authRequired);
 // Amount is a STRING like "250.00" so floats never enter the system.
 const depositSchema = z.object({ amountUsd: z.string() });
 router.post('/deposit', tradeLimiter, requireIdempotencyKey, validate(depositSchema), async (req, res) => {
-    let cents;
-    try {
-        cents = parseUsd(req.valid.body.amountUsd);
-    } catch {
-        throw Errors.badRequest('amountUsd must look like "250.00" (max 2 decimals)');
-    }
-    const { wallet, replayed } = await deposit({ userId: req.userId, cents, idempotencyKey:
- ↪ req.idempotencyKey
-});
-res.status(replayed ? 200 : 201).json({ wallet, replayed });
+ let cents;
+ try {
+ cents = parseUsd(req.valid.body.amountUsd);
+ } catch {
+ throw Errors.badRequest('amountUsd must look like "250.00" (max 2 decimals)');
+ }
+ const { wallet, replayed } = await deposit({ userId: req.userId, cents, idempotencyKey:req.idempotencyKey });
+ res.status(replayed ? 200 : 201).json({ wallet, replayed });
 });
 // Keyset pagination: "give me 20 entries older than the last one I saw".
 // Unlike skip(), the cost does not grow as the user's history grows.

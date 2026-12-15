@@ -18,8 +18,11 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "race": "node src/scripts/race.js",
-    "reconcile": "node src/scripts/reconcile.js"
+    "race": "node src/scripts/race7.js",
+    "reconcile": "node src/scripts/reconcile.js",
+    "backfill": "node src/scripts/backfill.js ",
+    "seed:users": "node src/scripts/seedDemoUsers.js",
+    "explain": "node src/scripts/explainDemo.js"
   },
   "keywords": [],
   "author": "",

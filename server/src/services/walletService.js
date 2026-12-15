@@ -1,27 +1,27 @@
+
+import mongoose from 'mongoose';
 import { User } from '../models/User.js';
 import { Wallet } from '../models/Wallet.js';
 import { LedgerEntry } from '../models/LedgerEntry.js';
 import { AppError } from '../lib/errors.js';
-// Simple version: pehle user banao, phir uska wallet.
-// export async function createUserWithWallet({ email, name, passwordHash }) {
-//  const user = await User.create({ email, name, passwordHash });
-//  await Wallet.create({ userId: user._id, holdings: {} });
-//  return user;
-// }
-// export const MAX_DEPOSIT_CENTS = 10_000_00; // ek baar mein maximum $10,000
-// // Simple version: pehle wallet badlo, phir ledger likho.
-// export async function deposit({ userId, cents }) {
-//  if (!Number.isInteger(cents) || cents <= 0 || cents > MAX_DEPOSIT_CENTS) {
-//  throw new AppError('INVALID_AMOUNT', 'Deposit $0.01 se $10,000 ke beech hona chahiye', 400);
-//  }
-//  const wallet = await Wallet.findOneAndUpdate(
-//  { userId },
-//  { $inc: { cashCents: cents, depositedCents: cents } },
-//  { new: true }
-//  );
-//  await LedgerEntry.create({ userId, kind: 'DEPOSIT', asset: 'USD', amount: cents });
-//  return { wallet: wallet.toObject() };
-// }
+export const MAX_DEPOSIT_CENTS = 10_000_00; // $10,000 of fake money per deposit
+export const MAX_TOTAL_DEPOSIT_CENTS = 100_000_00; // $100,000 lifetime per user
+// A new user and their empty wallet are created TOGETHER or not at all.
+// If the wallet insert failed after the user insert, we would have a user
+// who can log in but has no wallet. A transaction prevents that half-finished state.
+export async function createUserWithWallet({ email, name, passwordHash }) {
+ const session = await mongoose.startSession();
+ try {
+ let user;
+ await session.withTransaction(async () => {
+ [user] = await User.create([{ email, name, passwordHash }], { session });
+ await Wallet.create([{ userId: user._id, holdings: {} }], { session });
+ });
+ return user;
+ } finally {
+ await session.endSession();
+ }
+}
 
 // Load fake money. Safe to retry: the same idempotencyKey credits only once.
 export async function deposit({ userId, cents, idempotencyKey }) {
