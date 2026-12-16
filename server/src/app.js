@@ -9,6 +9,7 @@ import cors from 'cors';
 import marketRoutes from "./routes/market.js"
 import tradeRoutes from "./routes/trades.js"
 import portfolioRoutes from './routes/portfolio.js';
+import botRoutes from './routes/bot.js';
 export function createApp() {
   const app = express();
 
@@ -37,6 +38,8 @@ export function createApp() {
   app.use('/api/market', marketRoutes);
   app.use("/api/trades", tradeRoutes);
   app.use('/api', portfolioRoutes);
+  app.use('/api/bot', botRoutes)
+
 
   // Error handlers (always at the end)
   app.use(notFoundHandler);

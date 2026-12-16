@@ -25,6 +25,7 @@
     "seed:users": "node src/scripts/seedDemoUsers.js",
     "explain": "node src/scripts/explainDemo.js",
     "news":"node src/scripts/newsOnce.js",
+    "bot:once": "node src/scripts/botOnce.js",
     "test": "node --test"
   },
   "keywords": [],
