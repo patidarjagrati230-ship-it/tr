@@ -6,6 +6,15 @@ import { createApp } from './app.js';
 import { startMarketCache, snapshotForClients } from './services/marketCache.js';
 import { startPriceCollector } from './services/priceCollector.js';
 import dns from "node:dns";
+import { startWorker } from './services/worker.js';
+import { startScheduler } from './services/scheduler.js';
+import { handlers } from './services/handlers.js';
+// after the collector line:
+if (isTrue(env.RUN_WORKERS)) {
+ startWorker(handlers);
+ startScheduler();
+}
+
  
 dns.setDefaultResultOrder("ipv4first");
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
