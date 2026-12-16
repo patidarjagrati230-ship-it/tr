@@ -24,7 +24,8 @@
     "backfill": "node src/scripts/backfill.js ",
     "seed:users": "node src/scripts/seedDemoUsers.js",
     "explain": "node src/scripts/explainDemo.js",
-    "news":"node src/scripts/newsOnce.js"
+    "news":"node src/scripts/newsOnce.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",

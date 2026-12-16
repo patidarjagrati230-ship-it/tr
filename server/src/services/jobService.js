@@ -33,7 +33,7 @@ export async function failJob(job, err) {
  const canRetry = job.attempts < job.maxAttempts;
  const set = canRetry
  ? { status: 'queued', runAt: new Date(Date.now() + 2 ** job.attempts * 15_000), lockedAt: null,
- ↪ lockedBy: null, lastError: message }
+ lockedBy: null, lastError: message }
  : { status: 'failed', finishedAt: new Date(), lastError: message };
  await Job.updateOne({ _id: job._id }, { $set: set });
 }
