@@ -1,5 +1,5 @@
 export const API_URL = import.meta.env.VITE_API_URL ||
-  (import.meta.env.DEV ? 'https://tr-c2dk.onrender.com/' : '');
+  (import.meta.env.DEV ? 'https://tr-c2dk.onrender.com' : '');
 let token = localStorage.getItem('token');
 export function setToken(value) {
  token = value;
